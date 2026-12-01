@@ -8,7 +8,7 @@ const p = (f) => fileURLToPath(new URL(f, import.meta.url));
 // anything else (default) -> local demo mode, data saved in the browser, no Firebase needed
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const useFirebase = env.VITE_BACKEND === 'firebase';
+  const useFirebase = env.VITE_BACKEND !== 'mock';
 
   return {
     plugins: [react()],

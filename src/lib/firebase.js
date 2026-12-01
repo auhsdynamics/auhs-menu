@@ -3,18 +3,18 @@ import { getAnalytics, isSupported } from 'firebase/analytics';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-// Local demo mode is the default. Set VITE_BACKEND=firebase in .env to use real Firebase.
-export const isMock = import.meta.env.VITE_BACKEND !== 'firebase';
+// Firebase is live by default. Set VITE_BACKEND=mock only to run browser demo data.
+export const isMock = import.meta.env.VITE_BACKEND === 'mock';
 export const PROJECT_OWNER_EMAIL = 'aushdynamics@gmail.com';
 
 const cfg = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyCeER-An9a4LfB1MiJqW5y0qs6PjW4YWzQ',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'menu-saas-3-fb97a.firebaseapp.com',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'menu-saas-3-fb97a',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'menu-saas-3-fb97a.firebasestorage.app',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '291044753750',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:291044753750:web:84380683b1080f1e2216f7',
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || 'G-G1MWD03WDF',
 };
 
 export const isConfigured = isMock || Boolean(cfg.apiKey && cfg.projectId && cfg.appId);
